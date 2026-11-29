@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiRequest, jsonBody } from './client'
-import type { Recipe, RecipeInput, RecipeUpdate } from './types'
+import type { Recipe, RecipeInput, RecipeSuggestion, RecipeUpdate } from './types'
 
 export const recipesApi = {
   list: () => apiRequest<Recipe[]>('/recipes'),
@@ -26,6 +26,10 @@ export const recipesApi = {
   // Website or YouTube link: the backend decides which extractor to use
   extractFromUrl: (url: string) =>
     apiRequest<Recipe>('/recipes/extract', { method: 'POST', ...jsonBody({ url }) }),
+
+  // Finds links only; saving one goes through extractFromUrl
+  search: (query: string) =>
+    apiRequest<{ results: RecipeSuggestion[] }>('/recipes/search', { method: 'POST', ...jsonBody({ query }) }),
 
   // Don't set Content-Type: the browser adds it with the multipart boundary
   extractFromImage: (file: File) => {
@@ -63,6 +67,11 @@ function useCreateMutation<TVariables>(mutationFn: (vars: TVariables) => Promise
 export const useCreateRecipe = () => useCreateMutation(recipesApi.create)
 export const useExtractFromUrl = () => useCreateMutation(recipesApi.extractFromUrl)
 export const useExtractFromImage = () => useCreateMutation(recipesApi.extractFromImage)
+
+// A mutation, not a query: each search is a paid AI call the user starts on purpose, never cached or refetched
+export function useSearchRecipes() {
+  return useMutation({ mutationFn: (query: string) => recipesApi.search(query).then((r) => r.results) })
+}
 
 export function useUpdateRecipe(id: number) {
   const queryClient = useQueryClient()
