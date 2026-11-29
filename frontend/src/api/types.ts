@@ -24,5 +24,12 @@ export interface Folder {
   created_at: string | null
 }
 
+// One web search result from POST /recipes/search. Mirrors RecipeSuggestion in backend/src/schemas/recipe_suggestion.py.
+export interface RecipeSuggestion {
+  title: string
+  url: string
+  why: string // one sentence from the AI on how it matches the request
+}
+
 // What PATCH /recipes/<id> accepts: any of the form fields, plus the rating (null clears it).
 export type RecipeUpdate = Partial<RecipeInput> & { rating?: number | null }

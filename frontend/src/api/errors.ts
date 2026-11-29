@@ -27,6 +27,9 @@ const TRANSLATIONS: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/Folder with id \d+ not found/, () => 'התיקייה לא נמצאה.'],
   [/'rating' must be/, () => 'הדירוג חייב להיות בין 1 ל־5 כוכבים.'],
   [/Recipe with id \d+ not found/, () => 'המתכון לא נמצא.'],
+  [/'query' is required|'query' must not be blank|'query' must be a string/, () => 'נא לכתוב איזה מתכון לחפש.'],
+  [/'query' must be at most/, () => 'החיפוש ארוך מדי (עד 300 תווים).'],
+  [/Recipe search is unavailable/, () => 'החיפוש לא זמין כרגע. נסו שוב בעוד רגע.'],
   [/Request body must be a valid JSON/, () => 'הבקשה אינה תקינה.'],
 ]
 
